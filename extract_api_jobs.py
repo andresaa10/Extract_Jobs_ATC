@@ -7,7 +7,7 @@ Original file is located at
     https://colab.research.google.com/drive/1qRH0p9XefbnIP6gIbAzELawtkq-wOijz
 """
 
-!pip install -q pandas openpyxl requests google-api-python-client google-auth-httplib2 google-auth-oauthlib
+-q pandas openpyxl requests google-api-python-client google-auth-httplib2 google-auth-oauthlib
 
 from google.colab import auth
 from googleapiclient.discovery import build
