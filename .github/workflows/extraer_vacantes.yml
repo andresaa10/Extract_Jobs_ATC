@@ -1,13 +1,8 @@
 name: Extraer Vacantes a Drive
 
 on:
-  # 1. Disparador automático (Cron)
-  # Se ejecuta todos los días a las 8:00 UTC (3:00 AM Colombia)
   schedule:
     - cron: '0 8 * * *'
-  
-  # 2. Disparador manual (para pruebas)
-  # Esto añade un botón "Run workflow" en la pestaña Actions
   workflow_dispatch:
 
 jobs:
@@ -26,15 +21,11 @@ jobs:
       - name: 📦 Instalar dependencias
         run: |
           python -m pip install --upgrade pip
-          # Instalamos las librerías necesarias para el script de prueba
-          pip install pandas openpyxl google-api-python-client google-auth google-auth-httplib2
+          pip install pandas openpyxl requests google-api-python-client google-auth google-auth-httplib2
 
       - name: 🚀 Ejecutar script de extracción
         env:
-          # Aquí inyectamos los secretos de GitHub de forma segura
           GOOGLE_CREDENTIALS: ${{ secrets.GOOGLE_CREDENTIALS }}
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
         run: |
-          # Aquí ejecutamos el script.
-          # Si aún no tienes el script real, ejecutará el de prueba.
-          python test_trigger.py
+          python extract_api_jobs.py
